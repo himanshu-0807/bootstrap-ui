@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Complex UI: a responsive page built with Bootstrap, CSS flexbox and CSS grid, featuring a carousel, photo gallery and card section.">
+  <title>Complex UI | Bootstrap, Flexbox and Grid</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <!-- Bootstrap 5.3 (bundled locally in /assets so the page works offline) -->
+  <link rel="stylesheet" href="assets/bootstrap.min.css">
+  <!-- Custom styles -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+
+  <a class="visually-hidden-focusable skip-link" href="#main">Skip to main content</a>
+
+  <!-- ========== 1. HEADER / RESPONSIVE NAVBAR ========== -->
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom sticky-top" aria-label="Main navigation">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="#top">Complex UI</a>
+
+        <!-- Hamburger button: shown below the lg breakpoint -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"
+                aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navMenu">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <li class="nav-item"><a class="nav-link active" aria-current="page" href="#top">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+            <li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
+            <li class="nav-item"><a class="nav-link" href="#cards">Services</a></li>
+            <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+          </ul>
+
+          <!-- Working search: highlights matching content and scrolls to it (see script.js) -->
+          <form class="d-flex" role="search" id="searchForm">
+            <label for="searchInput" class="visually-hidden">Search this page</label>
+            <input class="form-control me-2" type="search" id="searchInput" placeholder="Search" autocomplete="off" required>
+            <button class="btn btn-outline-primary" type="submit">Search</button>
+          </form>
+        </div>
+      </div>
+    </nav>
+    <!-- Screen-reader feedback for the search -->
+    <p id="searchStatus" class="visually-hidden" role="status" aria-live="polite"></p>
+  </header>
+
+  <main id="main">
+
+    <!-- ========== 2. BOOTSTRAP CAROUSEL ========== -->
+    <section aria-label="Featured slides">
+      <div id="heroCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="5000"
+           aria-roledescription="carousel" aria-label="Featured slides">
+
+        <!-- Indicators -->
+        <div class="carousel-indicators">
+          <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1 of 3"></button>
+          <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" aria-label="Slide 2 of 3"></button>
+          <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2" aria-label="Slide 3 of 3"></button>
+        </div>
+
+        <!-- Slides: image + caption + call to action -->
+        <div class="carousel-inner">
+          <div class="carousel-item active" role="group" aria-roledescription="slide" aria-label="1 of 3">
+            <img src="images/slide1.svg" class="d-block w-100" width="1600" height="700" alt="Illustration of a city skyline at dusk with a purple and orange sky">
+            <div class="carousel-caption">
+              <h2 data-search>Discover the City</h2>
+              <p data-search>Glowing towers and golden evenings, all in one place.</p>
+              <a href="#features" class="btn btn-primary">Call to Action</a>
+            </div>
+          </div>
+          <div class="carousel-item" role="group" aria-roledescription="slide" aria-label="2 of 3">
+            <img src="images/slide2.svg" class="d-block w-100" width="1600" height="700" alt="Illustration of a misty pine forest at sunrise">
+            <div class="carousel-caption">
+              <h2 data-search>Into the Wild</h2>
+              <p data-search>Quiet forests and misty mornings to slow things down.</p>
+              <a href="#gallery" class="btn btn-primary">Call to Action</a>
+            </div>
+          </div>
+          <div class="carousel-item" role="group" aria-roledescription="slide" aria-label="3 of 3">
+            <img src="images/slide3.svg" class="d-block w-100" width="1600" height="700" alt="Illustration of a golden sunset over the sea">
+            <div class="carousel-caption">
+              <h2 data-search>Golden Hour</h2>
+              <p data-search>Warm light over the water as the day winds down.</p>
+              <a href="#cards" class="btn btn-primary">Call to Action</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Controls -->
+        <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Previous slide</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Next slide</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ========== 3. CUSTOM FLEX SECTION (3 divs, each with image + description) ========== -->
+    <section id="features" class="section" aria-labelledby="features-title">
+      <div class="container">
+        <h2 id="features-title" class="section-title" data-search>Our Highlights</h2>
+        <div class="flex-row-section">
+          <div class="flex-item">
+            <img src="images/feature1.svg" width="1200" height="800" loading="lazy" alt="Illustration of a city skyline with glowing windows">
+            <p data-search>Urban spaces that never sleep, lit up after dark.</p>
+          </div>
+          <div class="flex-item">
+            <img src="images/feature2.svg" width="1200" height="800" loading="lazy" alt="Illustration of mountains under a teal sky">
+            <p data-search>Mountain views that reward the early riser.</p>
+          </div>
+          <div class="flex-item">
+            <img src="images/feature3.svg" width="1200" height="800" loading="lazy" alt="Illustration of golden desert dunes at sunset">
+            <p data-search>Warm dunes and open skies as far as you can see.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 4. PHOTO GALLERY (CSS GRID, 9 images) ========== -->
+    <section id="gallery" class="section section-alt" aria-labelledby="gallery-title">
+      <div class="container">
+        <h2 id="gallery-title" class="section-title" data-search>Photo Gallery</h2>
+        <div class="gallery-grid">
+          <figure class="gallery-1"><img src="images/gallery1.svg" width="1200" height="800" loading="lazy" alt="Illustration of a city skyline at dusk"></figure>
+          <figure class="gallery-2"><img src="images/gallery2.svg" width="1200" height="800" loading="lazy" alt="Illustration of layered mountains at dawn"></figure>
+          <figure class="gallery-3"><img src="images/gallery3.svg" width="1200" height="800" loading="lazy" alt="Illustration of a pine forest in the mist"></figure>
+          <figure class="gallery-4"><img src="images/gallery4.svg" width="1200" height="800" loading="lazy" alt="Illustration of a rose-coloured sunset over the sea"></figure>
+          <figure class="gallery-5"><img src="images/gallery5.svg" width="1200" height="800" loading="lazy" alt="Illustration of golden desert dunes"></figure>
+          <figure class="gallery-6"><img src="images/gallery6.svg" width="1200" height="800" loading="lazy" alt="Illustration of city towers lit up at night"></figure>
+          <figure class="gallery-7"><img src="images/gallery7.svg" width="1200" height="800" loading="lazy" alt="Illustration of teal mountains under a pale sun"></figure>
+          <figure class="gallery-8"><img src="images/gallery8.svg" width="1200" height="800" loading="lazy" alt="Illustration of a forest at first light"></figure>
+          <figure class="gallery-9"><img src="images/gallery9.svg" width="1200" height="800" loading="lazy" alt="Illustration of a golden sea sunset"></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 5. BOOTSTRAP CARDS (row on desktop, column on small screens) ========== -->
+    <section id="cards" class="section" aria-labelledby="cards-title">
+      <div class="container">
+        <h2 id="cards-title" class="section-title" data-search>Our Services</h2>
+        <div class="row g-4">
+          <div class="col-12 col-md-4">
+            <article class="card h-100 custom-card">
+              <img src="images/card1.svg" class="card-img-top" width="1200" height="800" loading="lazy" alt="Illustration of a skyline at twilight">
+              <div class="card-body d-flex flex-column">
+                <h3 class="card-title h5" data-search>City Escapes</h3>
+                <p class="card-text" data-search>Plan a short break in the heart of the city with our curated guides.</p>
+                <a href="#contact" class="btn btn-primary mt-auto align-self-start">Call to Action</a>
+              </div>
+            </article>
+          </div>
+          <div class="col-12 col-md-4">
+            <article class="card h-100 custom-card">
+              <img src="images/card2.svg" class="card-img-top" width="1200" height="800" loading="lazy" alt="Illustration of a quiet pine forest">
+              <div class="card-body d-flex flex-column">
+                <h3 class="card-title h5" data-search>Forest Retreats</h3>
+                <p class="card-text" data-search>Unplug and unwind with peaceful routes through the trees.</p>
+                <a href="#contact" class="btn btn-primary mt-auto align-self-start">Call to Action</a>
+              </div>
+            </article>
+          </div>
+          <div class="col-12 col-md-4">
+            <article class="card h-100 custom-card">
+              <img src="images/card3.svg" class="card-img-top" width="1200" height="800" loading="lazy" alt="Illustration of a calm sea at sunset">
+              <div class="card-body d-flex flex-column">
+                <h3 class="card-title h5" data-search>Coastal Sunsets</h3>
+                <p class="card-text" data-search>Catch the best light of the day at our favourite seaside spots.</p>
+                <a href="#contact" class="btn btn-primary mt-auto align-self-start">Call to Action</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========== 6. BOOTSTRAP FOOTER ========== -->
+  <footer id="contact" class="site-footer">
+    <div class="container">
+      <div class="row gy-4 py-5">
+        <div class="col-6 col-md-3">
+          <h2 class="footer-title">Useful Links</h2>
+          <ul class="list-unstyled footer-links">
+            <li><a href="#features">Link 1</a></li>
+            <li><a href="#gallery">Link 2</a></li>
+            <li><a href="#cards">Link 3</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-md-3">
+          <h2 class="footer-title">More Links</h2>
+          <ul class="list-unstyled footer-links">
+            <li><a href="#features">Link 4</a></li>
+            <li><a href="#gallery">Link 5</a></li>
+            <li><a href="#cards">Link 6</a></li>
+          </ul>
+        </div>
+        <div class="col-12 col-md-6">
+          <h2 class="footer-title">Contact Us</h2>
+          <address class="mb-0">
+            Email: <a href="mailto:example@example.com">example@example.com</a><br>
+            Phone: <a href="tel:+11234567890">+1 (123) 456-7890</a>
+          </address>
+        </div>
+      </div>
+      <div class="footer-bottom d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 py-3">
+        <p class="mb-0">&copy; 2026 Complex UI. All Rights Reserved.</p>
+        <!-- Back to top button -->
+        <a href="#top" class="btn btn-primary" aria-label="Back to top of page">Back to Top</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS bundle (carousel, collapse) -->
+  <script src="assets/bootstrap.bundle.min.js"></script>
+  <!-- Custom behaviour: search, smooth closing of mobile menu, reduced motion -->
+  <script src="script.js"></script>
+</body>
+</html>

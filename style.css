@@ -1,0 +1,126 @@
+/* ==========================================================
+   Complex UI: custom styles (Bootstrap provides the base)
+   Sections: base, navbar, carousel, flex section, grid gallery,
+   cards, footer, search highlight, media queries
+   ========================================================== */
+
+:root {
+  --blue: #3b6ee0;
+  --blue-dark: #2c55b8;
+  --text: #1f2430;
+  --muted: #5b6272;
+  --bg-alt: #f5f6fa;
+  --gap: 12px;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body { color: var(--text); font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+img { max-width: 100%; height: auto; }
+
+.skip-link { position: absolute; left: 8px; top: 8px; z-index: 2000; background: #fff; padding: 8px 14px; border-radius: 6px; }
+
+/* ---------- Primary button (custom colour + smooth hover) ---------- */
+.btn-primary {
+  --bs-btn-bg: var(--blue); --bs-btn-border-color: var(--blue);
+  --bs-btn-hover-bg: var(--blue-dark); --bs-btn-hover-border-color: var(--blue-dark);
+  --bs-btn-active-bg: var(--blue-dark); --bs-btn-active-border-color: var(--blue-dark);
+  transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+.btn-primary:hover, .btn-primary:focus-visible { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(59, 110, 224, 0.4); }
+
+/* ---------- Sections ---------- */
+.section { padding: 64px 0; }
+.section-alt { background: var(--bg-alt); }
+.section-title { text-align: center; font-size: clamp(1.6rem, 3vw, 2.2rem); margin: 0 0 36px; }
+
+/* ---------- Carousel ---------- */
+.carousel-item img { height: clamp(260px, 46vw, 520px); object-fit: cover; }
+.carousel-caption {
+  bottom: 12%;
+  padding: 18px 20px 20px;
+  border-radius: 12px;
+  background: rgba(15, 12, 40, 0.55);
+  max-width: 560px; left: 50%; right: auto; transform: translateX(-50%); width: 88%;
+}
+.carousel-caption h2 { font-size: clamp(1.3rem, 3vw, 2rem); }
+.carousel-caption p { margin-bottom: 14px; }
+.carousel-fade .carousel-item { transition-duration: 0.8s; } /* smooth cross-fade */
+
+/* ---------- Custom flex section: three divs, each with image + description ---------- */
+.flex-row-section { display: flex; flex-wrap: nowrap; gap: 24px; justify-content: center; }
+.flex-item { flex: 1 1 0; min-width: 0; text-align: center; }
+.flex-item img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 10px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12); }
+.flex-item p { margin: 12px 0 0; color: var(--muted); }
+
+/* ---------- Photo gallery: CSS grid (9 images, layout from the design) ----------
+   4 columns (2 : 1 : 1 : 2) x 3 rows (top band is split into two sub-rows) */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 2fr;
+  grid-template-rows: 1fr 1fr 2fr;
+  gap: var(--gap);
+  height: clamp(480px, 62vw, 720px);
+}
+.gallery-grid figure { margin: 0; overflow: hidden; border-radius: 8px; min-height: 0; }
+.gallery-grid img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s ease; }
+.gallery-grid figure:hover img { transform: scale(1.06); }
+
+.gallery-1 { grid-column: 1;     grid-row: 1 / 3; }  /* large tile, top-left */
+.gallery-2 { grid-column: 2;     grid-row: 1; }
+.gallery-3 { grid-column: 3;     grid-row: 1; }
+.gallery-4 { grid-column: 2;     grid-row: 2; }
+.gallery-5 { grid-column: 3;     grid-row: 2; }
+.gallery-6 { grid-column: 4;     grid-row: 1; }      /* wide tiles, top-right */
+.gallery-7 { grid-column: 4;     grid-row: 2; }
+.gallery-8 { grid-column: 1;     grid-row: 3; }      /* bottom row */
+.gallery-9 { grid-column: 2 / 5; grid-row: 3; }
+
+/* ---------- Cards ---------- */
+.custom-card {
+  border: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(20, 30, 70, 0.14); /* slight drop shadow */
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+.custom-card:hover { box-shadow: 0 12px 28px rgba(20, 30, 70, 0.22); transform: translateY(-3px); }
+.custom-card .card-img-top { aspect-ratio: 3 / 2; object-fit: cover; }
+.custom-card .card-text { color: var(--muted); }
+
+/* ---------- Footer ---------- */
+.site-footer { background: #151a2b; color: #cfd3e0; }
+.footer-title { font-size: 1.05rem; color: #fff; margin-bottom: 12px; }
+.footer-links li { margin-bottom: 6px; }
+.site-footer a:not(.btn) { color: #9db8ff; }
+.site-footer a:not(.btn):hover { color: #fff; }
+.footer-bottom { border-top: 1px solid rgba(255, 255, 255, 0.15); }
+
+/* ---------- Search highlight ---------- */
+mark.search-hit { background: #ffe58a; color: #000; padding: 0 2px; border-radius: 3px; }
+
+/* ==========================================================
+   Responsive (media queries)
+   ========================================================== */
+@media (max-width: 991.98px) {
+  .flex-row-section { gap: 16px; }
+  .section { padding: 48px 0; }
+}
+
+@media (max-width: 767.98px) {
+  /* Flex section stacks vertically */
+  .flex-row-section { flex-direction: column; align-items: center; }
+  .flex-item { flex: none; width: min(100%, 420px); }
+
+  /* Gallery becomes a simple 2-column grid with uniform tiles */
+  .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: none; grid-auto-rows: clamp(120px, 34vw, 200px); height: auto; }
+  .gallery-grid figure { grid-column: auto !important; grid-row: auto !important; }
+  .gallery-1, .gallery-9 { grid-column: 1 / 3 !important; grid-row: span 2 !important; }
+}
+
+@media (max-width: 575.98px) {
+  .carousel-caption { bottom: 8%; padding: 12px 14px 14px; }
+  .carousel-caption p { display: none; }
+  .gallery-grid { gap: 8px; }
+}
